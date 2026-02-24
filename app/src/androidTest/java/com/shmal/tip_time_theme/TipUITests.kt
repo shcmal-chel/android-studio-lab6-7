@@ -1,26 +1,31 @@
-package com.shmal.tip_time_theme.Tip_Time_ThemeTheme
+import com.shmal.tip_time_theme.ui.theme.Tip_Time_ThemeTheme
 
+import android.view.Surface
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performTextInput
 import com.shmal.tip_time_theme.TipTimeLayout
 import com.shmal.tip_time_theme.ui.theme.Tip_Time_ThemeTheme
 import org.junit.Rule
 import org.junit.Test
 import java.text.NumberFormat
 
+
 class TipUITests {
-//    @get:Rule
-//    val composeTestRule = createComposeRule()
+
+    @get:Rule
+    val composeTestRule = createComposeRule()
+
     @Test
     fun calculate_20_percent_tip(){
-        composeTestRule.setContent{
-            Tip_Time_ThemeTheme{
-                Surface(modfier = Modifier.fillMaxSize()){
+        composeTestRule.setContent {
+            Tip_Time_ThemeTheme() {
+                Surface(modifier = Modifier.fillMaxSize()){
                     TipTimeLayout()
                 }
-
             }
         }
         composeTestRule.onNodeWithText("Bill Amount")
